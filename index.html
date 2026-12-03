@@ -388,7 +388,7 @@ input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::
 input[type=range]:active::-moz-range-thumb,input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 1px 3px rgba(15,23,42,.28),0 0 0 6px rgba(200,35,51,.18)}
 
 .phero.mid{margin-top:0!important;padding-top:clamp(46px,6.4vw,92px)!important;padding-bottom:clamp(56px,7vw,100px)}
-.band:has(+ .phero.mid){padding-bottom:clamp(36px,4.2vw,60px)}.phero.mid{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(44px,5.6vw,80px)}.phero.mid .split{align-items:start}.panel.pcard{padding:clamp(36px,4.6vw,56px) clamp(28px,4vw,48px)}.pcard .pc-label{font-weight:600;color:#ffd27a;margin:0 0 18px}.pcard .rate{margin:0 0 16px}.pcard .rate small{color:#cbd5e1}.pcard .pc-intro{color:#f2cf7e;font-weight:600;line-height:1.55;margin:0 0 14px}.pcard .pc-note{color:#e2e8f0;margin:0}.pcard .pc-div{border:0;border-top:1px solid rgba(255,255,255,.15);margin:24px 0;height:0}.pcard .pc-list{margin:0}.pcard .pc-list li{color:#e2e8f0;margin:0 0 14px;line-height:1.6;font-size:16px}.pcard .pc-list li:last-child{margin-bottom:0}.pcard .pc-btn{margin-top:32px}@media (min-width:901px){.panel.pcard{align-self:start;position:sticky;top:124px}}</style>
+.band:has(+ .phero.mid){padding-bottom:clamp(36px,4.2vw,60px)}.phero.mid{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(44px,5.6vw,80px)}.phero.mid .split{align-items:start}.panel.pcard{padding:clamp(36px,4.6vw,56px) clamp(28px,4vw,48px)}.pcard .pc-label{font-weight:600;color:#ffd27a;margin:0 0 18px}.pcard .rate{margin:0 0 16px}.pcard .rate small{color:#cbd5e1}.pcard .pc-intro{color:#f2cf7e;font-weight:600;line-height:1.55;margin:0 0 14px}.pcard .pc-note{color:#e2e8f0;margin:0}.pcard .pc-div{border:0;border-top:1px solid rgba(255,255,255,.15);margin:24px 0;height:0}.pcard .pc-list{margin:0}.pcard .pc-list li{color:#e2e8f0;margin:0 0 14px;line-height:1.6;font-size:16px}.pcard .pc-list li:last-child{margin-bottom:0}.pcard .pc-btn{margin-top:32px}@media (min-width:901px){.panel.pcard{align-self:start;position:sticky;top:124px}}#ferr{display:none;padding:16px;border-radius:12px;background:#fdecee;color:#8a1222;font-weight:600}#ferr a{color:#b0122a}#f-btn:disabled{opacity:.75;cursor:progress}.panel .ci{display:flex;align-items:center;gap:12px;margin:0 0 14px}.panel .ci i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;border:1px solid #ffffff40;color:#f2cf7e}.panel .ci a{color:#fff;font-weight:600}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -493,11 +493,15 @@ const Sprite=()=>(<><svg width="0" height="0" style={{position:'absolute'}} aria
 <symbol id="i-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
 </defs></svg>
 </>);
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQHMzlGPR923y9E3roXTMbuSRhGHKAy-AQNGQrWy4sKyePQpgXTJK-Zl2ljMtJkZNk/exec";
+const CALENDAR_URL="https://calendar.app.google/UvZrHcWua38W6Fgc7";
 function getPage(){const h=location.hash.slice(1);return PAGES.includes(h)?h:"home";}
 function App(){
   const [page,setPage]=useState(getPage());
   const [menu,setMenu]=useState(false);
   const [sent,setSent]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [ferr,setFerr]=useState(false);
   const [c,setC]=useState({h:10,v:3,r:175,a:40});
   const roiRef=React.useRef(false);
   useEffect(()=>{document.querySelectorAll("#calc input[type=range]").forEach(el=>{const mn=+el.min||0,mx=+el.max||100;el.style.setProperty("--p",((+el.value-mn)/(mx-mn)*100)+"%");});});
@@ -509,7 +513,11 @@ function App(){
   useEffect(()=>{const f=()=>{setPage(getPage());setMenu(false);if(roiRef.current){roiRef.current=false;setTimeout(()=>document.getElementById("roi").scrollIntoView({behavior:"instant"}),60);}else window.scrollTo({top:0,behavior:"instant"});};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f);},[]);
   const visits=c.h*c.v*52/12,rev=visits*c.r,cost=c.a*10*52/12;
   const out={h:c.h+" hrs",v:c.v,r:fm(c.r),a:c.a+" hrs"};
-  const onForm=e=>{if(location.protocol==="file:"||/claude|anthropic|usercontent/.test(location.hostname)){e.preventDefault();setSent(true);}};
+  const onForm=async e=>{e.preventDefault();const f=e.currentTarget;
+    if(location.protocol==="file:"||/claude|anthropic|usercontent/.test(location.hostname)){setSent(true);return;}
+    setBusy(true);setFerr(false);
+    try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});window.location.href=CALENDAR_URL;}
+    catch(err){setBusy(false);setFerr(true);}};
   const toRoi=e=>{e.preventDefault();if(location.hash==="#home"||location.hash===""){document.getElementById("roi").scrollIntoView({behavior:"instant"});return;}roiRef.current=true;location.hash="home";};
   return (<>
 <header><div className="hd">
@@ -657,7 +665,7 @@ function App(){
       <div className="pc-intro">Special introductory rate for your first 90 days, then $10/hour thereafter</div>
       <p className="pc-note">The same rate for every role and every specialty.</p>
       <hr className="pc-div"/>
-      <ul className="list pc-list"><li>Dedicated virtual assistant</li><li>Bi-weekly billing on logged hours</li><li>ACH or credit card accepted</li></ul>
+      <ul className="list pc-list"><li>Dedicated virtual assistant</li><li>No setup fees</li><li>Cancel anytime</li><li>Bi-weekly billing on logged hours</li><li>ACH or credit card accepted</li></ul>
       <a className="btn red pc-btn" href="#contact">Get a staffing plan <span className="arr" aria-hidden="true">&rarr;</span></a>
     </div>
     <div>
@@ -714,27 +722,24 @@ function App(){
 <section data-page="contact" className={page==="contact"?"on":""}>
   <div className="phero band"><div className="wrap"><div className="kicker">Contact</div><h1>Let's talk about your practice</h1><p className="lead">We would love to get to know your practice. In one relaxed conversation, we will explore your goals and recommend the virtual support that will help your team thrive.</p></div></div>
   <div className="band"><div className="wrap split" style={{alignItems:'start'}}>
-    <form className="form" id="cform" onSubmit={onForm} action="https://formsubmit.co/info@clinic-ally.com" method="POST">
-      <input type="hidden" name="_subject" value="New consultation request from clinic-ally.com"/>
-      <input type="hidden" name="_next" value="https://calendar.app.google/nMtS4yVtB1U9iMwy8"/>
-      <input type="hidden" name="_template" value="table"/>
+    <form className="form" id="cform" onSubmit={onForm} action="https://script.google.com/macros/s/AKfycbzQHMzlGPR923y9E3roXTMbuSRhGHKAy-AQNGQrWy4sKyePQpgXTJK-Zl2ljMtJkZNk/exec" method="POST">
       <input type="text" name="_honey" style={{display:'none'}} tabIndex="-1" autoComplete="off"/>
-      <label>Full name<input required id="f-n" name="Full name" autoComplete="name"/></label>
-      <label>Practice name<input required id="f-p" name="Practice name" autoComplete="organization"/></label>
-      <label>Work email<input required type="email" id="f-e" name="Work email" autoComplete="email"/></label>
-      <label>Phone<input type="tel" id="f-t" name="Phone" autoComplete="tel"/></label>
-      <label>I am a<select id="f-w" name="I am a"><option>New practice exploring support</option><option>Current ClinicAlly client</option></select></label>
-      <label>EMR/EHR system<input id="f-x" name="EMR/EHR system" placeholder="e.g. Epic, athenahealth, eClinicalWorks"/></label>
-      <label>Area of need<select id="f-a" name="Area of need"><option>Phones and scheduling</option><option>Prior authorizations</option><option>Referrals and intake</option><option>Several areas</option><option>Not sure yet</option></select></label>
-      <label className="full">What would help most?<textarea id="f-m" name="What would help most"></textarea></label>
-      <div className="full"><button className="btn red" type="submit">Request my consultation <span className="arr" aria-hidden="true">&rarr;</span></button></div>
-      <p className="full" id="sent" style={{display:sent?"block":"none"}}>This is the preview, so nothing was sent. On the live website, your details go to info@clinic-ally.com and you are taken straight to our booking page. <a href="https://calendar.app.google/nMtS4yVtB1U9iMwy8" target="_blank" rel="noopener">Schedule Here</a></p>
+      <label>Full name<input required id="f-n" name="fullName" autoComplete="name"/></label>
+      <label>Practice name<input required id="f-p" name="practiceName" autoComplete="organization"/></label>
+      <label>Work email<input required type="email" id="f-e" name="email" autoComplete="email"/></label>
+      <label>Phone<input type="tel" id="f-t" name="phone" autoComplete="tel"/></label>
+      <label>I am a<select id="f-w" name="clientType"><option>New practice exploring support</option><option>Current ClinicAlly client</option></select></label>
+      <label>EMR/EHR system<input id="f-x" name="emr" placeholder="e.g. Epic, athenahealth, eClinicalWorks"/></label>
+      <label>Area of need<select id="f-a" name="areaOfNeed"><option>Phones and scheduling</option><option>Prior authorizations</option><option>Referrals and intake</option><option>Several areas</option><option>Not sure yet</option></select></label>
+      <label className="full">What would help most?<textarea id="f-m" name="notes"></textarea></label>
+      <div className="full"><button className="btn red" type="submit" id="f-btn" disabled={busy}>{busy?"Sending...":<>Book a consultation <span className="arr" aria-hidden="true">&rarr;</span></>}</button></div>
+      <p className="full" id="ferr" role="alert" style={{display:ferr?"block":"none"}}>Sorry, we could not send your request just now. Please email us at <a href="mailto:info@clinic-ally.com">info@clinic-ally.com</a> or book a time directly: <a href="https://calendar.app.google/UvZrHcWua38W6Fgc7" target="_blank" rel="noopener">Schedule Here</a></p>
+      <p className="full" id="sent" style={{display:sent?"block":"none"}}>This is the preview, so nothing was sent. On the live website, your details go to info@clinic-ally.com and you are taken straight to our booking page. <a href="https://calendar.app.google/UvZrHcWua38W6Fgc7" target="_blank" rel="noopener">Schedule Here</a></p>
     </form>
     <div className="panel">
       <h3 style={{color:'#fff'}}>Reach us directly</h3>
-      <p>Email: <a href="mailto:info@clinic-ally.com">info@clinic-ally.com</a></p>
-      <p>Phone: <a href="tel:+12819011647">(281) 901-1647</a></p>
-      <p>Booking: <a href="https://calendar.app.google/nMtS4yVtB1U9iMwy8" target="_blank" rel="noopener">Schedule Here</a></p>
+      <p className="ci"><i><svg width="16" height="16"><use href="#i-mail"/></svg></i><span>Email: <a href="mailto:info@clinic-ally.com">info@clinic-ally.com</a></span></p>
+      <p className="ci"><i><svg width="16" height="16"><use href="#i-phone"/></svg></i><span>Phone: <a href="tel:+12819011647">(281) 901-1647</a></span></p>
       <ul className="list"><li>30-minute call with our team</li><li>Review of your current workflow</li><li>A recommended staffing plan</li></ul>
     </div>
   </div></div>
