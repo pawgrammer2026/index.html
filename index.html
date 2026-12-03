@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>window.tailwind={config:{corePlugins:{preflight:false}}};</script>
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>/* Tailwind is loaded for optional tw- utilities only: prefix and no preflight keep it from overriding the site's own styles */ if(window.tailwind)tailwind.config={prefix:'tw-',corePlugins:{preflight:false}};</script>
 <style>
 /* VOICE: calm, clinical, confident; a physician-founded partner talking to busy medical practices.
    IDEA: the page behaves like a rhythm strip: one ECG line threads the site, and work "flows" along it.
