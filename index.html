@@ -172,7 +172,7 @@ nav.main a[aria-current]{background:none;color:var(--brand);box-shadow:inset 0 -
 .btn{letter-spacing:.01em;box-shadow:0 8px 20px -10px #d7192f99}
 .btn.ghost{box-shadow:none;border-width:1.5px}
 .red{background:linear-gradient(180deg,#e0213a,#c3142a)}
-.btn.red::after,.cta .btn::after{content:"\2192";transition:transform .2s}.btn.red:hover::after,.cta .btn:hover::after{transform:translateX(3px)}
+
 /* hero */
 .hero{background:
  radial-gradient(900px 520px at 88% -8%,#2d4fae55 0,transparent 60%),
@@ -309,7 +309,86 @@ header{top:12px}
 .tg::before,.tg::after{content:none}
 @media(max-width:600px){.tg{font-size:10px;letter-spacing:.01em}}
 @media(max-width:380px){.tg{font-size:9px;letter-spacing:0}}
-</style>
+
+.cta svg.ecg{pointer-events:none}.cta>*:not(.ecg){position:relative;z-index:1}
+
+.cta h2{font-size:clamp(34px,4vw,52px);line-height:1.05;margin-bottom:14px!important}.cta p{font-size:17.5px}
+
+@media(min-width:901px){.cta{flex-wrap:nowrap}.cta>div{flex:1 1 auto}.cta>.btn{flex:none}}
+
+/* ---------- clinical micro-interactions ---------- */
+/* 1. cards */
+.card{transition:transform 200ms ease,border-color 200ms ease,box-shadow 200ms ease;will-change:transform}
+.card::after{display:none}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--navy) 26%,var(--line));box-shadow:0 2px 4px #0b1f5c0d,0 10px 24px -14px #0b1f5c40}
+.grid>.card:nth-child(even):hover{border-color:color-mix(in srgb,var(--red) 24%,var(--line))}
+
+/* 2. buttons */
+.btn{transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.btn:hover{transform:none}
+.red{background:#d7192f;border-color:#d7192f}
+.red:hover{background:#b5121f;border-color:#b5121f;box-shadow:0 10px 22px -12px #d7192fb3}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.hero .btn.ghost:hover,.phero .btn.ghost:hover{border-color:#f2cf7e;color:#fff}
+.band:not(.hero):not(.phero) .btn.ghost:hover{border-color:var(--brand)}
+.cta .btn:hover{background:#fff4f5}
+.arr{display:inline-block;transition:transform 200ms ease}
+.btn:hover .arr,.more:hover .arr{transform:translateX(4px)}
+.more{text-decoration:none}
+/* 3. nav links */
+nav.main a{position:relative;transition:color 150ms ease}
+nav.main a[aria-current]{box-shadow:none}
+nav.main a::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:center;transition:transform 150ms ease}
+nav.main a:hover{color:var(--brand)}
+nav.main a:hover::after{transform:scaleX(.6)}nav.main a[aria-current]::after{transform:scaleX(1)}
+@media(max-width:1060px){nav.main a::after{left:12px;right:auto;width:28px;bottom:6px;transform-origin:left}}
+/* 4. range sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px;cursor:pointer;padding:0;border:0;min-height:0}
+input[type=range]:focus{outline:none;box-shadow:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:light-dark(#e3e9f4,#24326a)}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:light-dark(#e3e9f4,#24326a)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#d7192f;border:3px solid #fff;box-shadow:0 1px 4px #0b1f5c40;transition:transform 150ms ease,box-shadow 150ms ease}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#d7192f;border:3px solid #fff;box-shadow:0 1px 4px #0b1f5c40;transition:transform 150ms ease,box-shadow 150ms ease}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.08)}
+input[type=range]:hover::-moz-range-thumb{transform:scale(1.08)}
+input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.08);box-shadow:0 1px 4px #0b1f5c40,0 0 0 7px #d7192f26}
+input[type=range]:active::-moz-range-thumb,input[type=range]:focus-visible::-moz-range-thumb{transform:scale(1.08);box-shadow:0 1px 4px #0b1f5c40,0 0 0 7px #d7192f26}
+.res .big,.res dd,.calc label span,#r-x,.stats strong{font-variant-numeric:tabular-nums}
+.res .big,.res dd{transition:color 200ms ease}
+/* 5. restrained reveal */
+.rv{opacity:0;transform:translateY(10px);transition:opacity 350ms ease-out,transform 350ms ease-out}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.card:hover{transform:none}}
+
+/* ---------- tighter flow + clearer blocks ---------- */
+.band{padding:clamp(46px,6.4vw,92px) max(5vw,20px)}
+.hero,.phero{padding-top:calc(clamp(56px,8vw,112px) + 98px)}
+@media(max-width:600px){.hero,.phero{padding-top:calc(clamp(56px,8vw,112px) + 86px)}}
+.head{margin-bottom:38px}
+.after-grid{margin:22px 0 0}
+.card{border:1px solid light-dark(#e2e8f0,#2a3a75);box-shadow:0 1px 2px #0f172a12,0 6px 16px -8px #0b1f5c2e}
+.card:hover{transform:translateY(-2px);border-color:light-dark(#b8c4dc,#4a5ea8);box-shadow:0 2px 4px #0f172a14,0 14px 28px -14px #0b1f5c59}
+.grid>.card:nth-child(even):hover{border-color:light-dark(#e6b8bf,#7a3045)}
+.alt{background:light-dark(linear-gradient(180deg,#f1f4fa,#e9eef7),#0e1838)}
+main .band:not(.hero):not(.phero)+.band:not(.hero):not(.phero),main .assure+.band{border-top:1px solid light-dark(#e2e8f0,#1f2d63)}
+#cta-band{border-top:0!important}
+.quote{border-color:light-dark(#e2e8f0,#2a3a75)}
+
+/* ---------- ROI sliders: brand red #C82333 ---------- */
+input[type=range]{--p:50%;-webkit-appearance:none;appearance:none;background:transparent;height:32px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,#C82333 0,#C82333 var(--p),#E2E8F0 var(--p),#E2E8F0 100%)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:#E2E8F0}
+input[type=range]::-moz-range-progress{height:4px;border-radius:999px;background:#C82333}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:0;border-radius:50%;background:#C82333;box-shadow:0 1px 3px rgba(15,23,42,.28),0 0 0 0 rgba(200,35,51,0);transition:transform 150ms ease,box-shadow 150ms ease}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#C82333;box-shadow:0 1px 3px rgba(15,23,42,.28);transition:transform 150ms ease,box-shadow 150ms ease}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]:hover::-moz-range-thumb,input[type=range]:active::-moz-range-thumb,input[type=range]:focus-visible::-moz-range-thumb{transform:scale(1.15)}
+input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 1px 3px rgba(15,23,42,.28),0 0 0 6px rgba(200,35,51,.18)}
+input[type=range]:active::-moz-range-thumb,input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 1px 3px rgba(15,23,42,.28),0 0 0 6px rgba(200,35,51,.18)}
+
+.phero.mid{margin-top:0!important;padding-top:clamp(46px,6.4vw,92px)!important;padding-bottom:clamp(56px,7vw,100px)}
+.band:has(+ .phero.mid){padding-bottom:clamp(36px,4.2vw,60px)}.phero.mid{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(44px,5.6vw,80px)}.phero.mid .split{align-items:start}.panel.pcard{padding:clamp(36px,4.6vw,56px) clamp(28px,4vw,48px)}.pcard .pc-label{font-weight:600;color:#ffd27a;margin:0 0 18px}.pcard .rate{margin:0 0 16px}.pcard .rate small{color:#cbd5e1}.pcard .pc-intro{color:#f2cf7e;font-weight:600;line-height:1.55;margin:0 0 14px}.pcard .pc-note{color:#e2e8f0;margin:0}.pcard .pc-div{border:0;border-top:1px solid rgba(255,255,255,.15);margin:24px 0;height:0}.pcard .pc-list{margin:0}.pcard .pc-list li{color:#e2e8f0;margin:0 0 14px;line-height:1.6;font-size:16px}.pcard .pc-list li:last-child{margin-bottom:0}.pcard .pc-btn{margin-top:32px}@media (min-width:901px){.panel.pcard{align-self:start;position:sticky;top:124px}}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -341,7 +420,7 @@ const svc=[
  ['heart','Procedure and Imaging Scheduler','Keeps testing and procedures booked, prepped and on time.',['Books imaging, testing and procedure slots','Sends preparation instructions to patients','Manages outgoing referrals','Coordinates with outside facilities']]];
 const spec=['Primary care and family medicine','Cardiology','Orthopedics and sports medicine','Neurology','Pulmonology and sleep medicine','Endocrinology and diabetes care','Nephrology','Oncology and hematology','Multi-specialty medical groups'];
 const steps=[
- ['Consultation call','We learn how your practice runs, your goals and where an virtual assistant can help most.'],
+ ['Consultation call','We learn how your practice runs, your goals and where a virtual assistant can help most.'],
  ['Meet your candidates','We present pre-vetted candidates matched to your practice. You interview and choose.'],
  ['Role plan and agreement','Once you have chosen your virtual assistant, you receive a role, schedule and rate summary, then sign the service agreement and BAA.'],
  ['Welcome your virtual assistant','We help coordinate system access and a role walkthrough, and your new team member begins supporting your practice.']];
@@ -420,17 +499,24 @@ function App(){
   const [menu,setMenu]=useState(false);
   const [sent,setSent]=useState(false);
   const [c,setC]=useState({h:10,v:3,r:175,a:40});
-  useEffect(()=>{const f=()=>{setPage(getPage());setMenu(false);window.scrollTo(0,0);};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f);},[]);
+  const roiRef=React.useRef(false);
+  useEffect(()=>{document.querySelectorAll("#calc input[type=range]").forEach(el=>{const mn=+el.min||0,mx=+el.max||100;el.style.setProperty("--p",((+el.value-mn)/(mx-mn)*100)+"%");});});
+  useEffect(()=>{if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const els=[...document.querySelectorAll("main .band:not(.hero):not(.phero) .head, main .band:not(.hero):not(.phero) .grid, main .band:not(.hero):not(.phero) .steps, main .band:not(.hero):not(.phero) .calc")];
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}},{threshold:0.1,rootMargin:"0px 0px 40px 0px"});
+    for(const el of els){el.classList.add("rv");io.observe(el);}
+    return()=>io.disconnect();},[]);
+  useEffect(()=>{const f=()=>{setPage(getPage());setMenu(false);if(roiRef.current){roiRef.current=false;setTimeout(()=>document.getElementById("roi").scrollIntoView({behavior:"instant"}),60);}else window.scrollTo({top:0,behavior:"instant"});};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f);},[]);
   const visits=c.h*c.v*52/12,rev=visits*c.r,cost=c.a*10*52/12;
   const out={h:c.h+" hrs",v:c.v,r:fm(c.r),a:c.a+" hrs"};
   const onForm=e=>{if(location.protocol==="file:"||/claude|anthropic|usercontent/.test(location.hostname)){e.preventDefault();setSent(true);}};
-  const toRoi=e=>{e.preventDefault();location.hash="home";setTimeout(()=>document.getElementById("roi").scrollIntoView(),80);};
+  const toRoi=e=>{e.preventDefault();if(location.hash==="#home"||location.hash===""){document.getElementById("roi").scrollIntoView({behavior:"instant"});return;}roiRef.current=true;location.hash="home";};
   return (<>
 <header><div className="hd">
   <a className="logo" href="#home" aria-label="ClinicAlly home"><span className="lr"><img src={MARK} alt=""/><span className="nm">Clinic<b>Ally</b></span></span><small className="tg">Your VA Partner Behind Better Care</small></a>
   <button id="menu" aria-label="Open menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>&#9776;</button>
   <nav className={"main"+(menu?" open":"")} id="nav">{NAV.map(([h,t])=><a key={h} href={"#"+h} aria-current={page===h?"page":undefined}>{t}</a>)}</nav>
-  <a className="btn red" href="#contact">Book a consultation</a>
+  <a className="btn red" href="#contact">Book a consultation <span className="arr" aria-hidden="true">&rarr;</span></a>
 </div></header>
 
 <main>
@@ -442,7 +528,7 @@ function App(){
         <div className="kicker" style={{fontSize:'16px'}}>Physician-founded virtual support</div>
         <h1>Give your physicians their <em>clinic hours</em> back.</h1>
         <p className="lead">ClinicAlly connects medical practices with skilled, HIPAA-ready virtual assistants who handle phones, referrals, prior authorizations and scheduling, so your physicians and staff can focus on what they do best: caring for patients.</p>
-        <div className="ctas"><a className="btn red" href="#contact">Book a consultation</a><a className="btn ghost" href="#services">Explore our services</a></div>
+        <div className="ctas"><a className="btn red" href="#contact">Book a consultation <span className="arr" aria-hidden="true">&rarr;</span></a><a className="btn ghost" href="#services">Explore our services</a></div>
         <div className="reach"><a href="tel:+12819011647"><i><svg width="16" height="16"><use href="#i-phone"/></svg></i>(281) 901-1647</a><a href="mailto:info@clinic-ally.com"><i><svg width="16" height="16"><use href="#i-mail"/></svg></i>info@clinic-ally.com</a></div>
         <div className="trust">
           <span><svg width="18" height="18"><use href="#i-shield"/></svg>HIPAA-trained, BAA-covered</span>
@@ -481,11 +567,11 @@ function App(){
   <div className="band"><div className="wrap">
     <div className="head"><div><div className="kicker">What we provide</div><h2>Support roles matched to your practice</h2></div><p>Start with one virtual assistant where you need help most, or grow a remote team that supports the whole patient journey, from the first call to follow-up care.</p></div>
     <div className="grid g3" id="svc-short">{svc.map((d,i)=><Card key={i} i={i} d={d}/>)}</div>
-    <p style={{marginTop:'28px'}}><a className="btn ghost" href="#services">See every service in detail</a></p>
+    <p className="after-grid"><a className="btn ghost" href="#services">See every service in detail</a></p>
   </div></div>
 
   <div className="band alt" id="roi"><div className="wrap">
-    <div className="head"><div><div className="kicker">The return</div><h2>See what reclaimed physician time is worth</h2></div><p>Move the sliders to match your practice. The estimate shows the added visits and revenue when an virtual assistant absorbs administrative work, set against the cost of a full-time ClinicAlly virtual assistant.</p></div>
+    <div className="head"><div><div className="kicker">The return</div><h2>See what reclaimed physician time is worth</h2></div><p>Move the sliders to match your practice. The estimate shows the added visits and revenue when a virtual assistant absorbs administrative work, set against the cost of a full-time ClinicAlly virtual assistant.</p></div>
     <div className="calc">
       <form id="calc" onSubmit={e=>e.preventDefault()}>
         <label>Physician hours saved per week <span id="o-h">{out.h}</span><input type="range" id="c-h" min="2" max="20" step="1" value={c.h} onChange={e=>setC({...c,h:+e.target.value})}/></label>
@@ -512,13 +598,13 @@ function App(){
   <div className="band"><div className="wrap">
     <div className="head"><div><div className="kicker">Getting started</div><h2>From first conversation to first shift</h2></div><p>A short, guided onboarding built so your virtual assistant arrives knowing the role, the systems and the people they will support.</p></div>
     <div className="steps" id="steps-short"><Steps a={steps}/></div>
-    <p style={{marginTop:'28px'}}><a className="btn ghost" href="#how-it-works">How onboarding works</a></p>
+    <p className="after-grid"><a className="btn ghost" href="#how-it-works">How onboarding works</a></p>
   </div></div>
 
 
-  <div className="band phero"><div className="wrap split">
+  <div className="band phero mid"><div className="wrap split">
     <div><div className="kicker">More than a service</div><h2>Better care, better lives, stronger communities</h2></div>
-    <div><p className="lead">Our goal is to make a positive impact on everyone we work with, clients and virtual assistants alike. We reward our virtual assistants with top-tier rates and meaningful benefits, and we give back through community outreach, so every partnership with ClinicAlly helps uplift lives far beyond the practice walls.</p><a className="btn red" href="#about">Read about our mission</a></div>
+    <div><p className="lead">Our goal is to make a positive impact on everyone we work with, clients and virtual assistants alike. We reward our virtual assistants with top-tier rates and meaningful benefits, and we give back through community outreach, so every partnership with ClinicAlly helps uplift lives far beyond the practice walls.</p><a className="btn red" href="#about">Read about our mission <span className="arr" aria-hidden="true">&rarr;</span></a></div>
   </div></div>
 
   <div className="band"><div className="wrap">
@@ -534,7 +620,7 @@ function App(){
 
 <section data-page="services" className={page==="services"?"on":""}>
   <div className="phero band"><div className="wrap"><div className="kicker">Services</div><h1>Remote support shaped around the way your practice works</h1><p className="lead">Every ClinicAlly virtual assistant is carefully vetted for medical administrative and clinical support experience, then gets to know your specialty, your systems and your protocols, so your patients enjoy a smooth, consistent experience.</p></div></div>
-  <div className="band"><div className="wrap"><div className="grid g3" id="svc-full">{svc.map((d,i)=><Card key={i} i={i} d={d}><ul>{d[3].map(x=><li key={x}>{x}</li>)}</ul><a className="more" href="#contact">Discuss this role &rarr;</a></Card>)}</div></div></div>
+  <div className="band"><div className="wrap"><div className="grid g3" id="svc-full">{svc.map((d,i)=><Card key={i} i={i} d={d}><ul>{d[3].map(x=><li key={x}>{x}</li>)}</ul><a className="more" href="#contact">Discuss this role <span className="arr" aria-hidden="true">&rarr;</span></a></Card>)}</div></div></div>
   <div className="band alt"><div className="wrap split">
     <div><div className="kicker">Who we support</div><h2>Built for practices across specialties</h2><p className="lead">Our virtual assistants adapt to the rhythm of your practice, whether you run a single-physician office or a multi-site medical group.</p></div>
     <div className="panel"><ul className="list" id="spec">{spec.map(x=><li key={x}>{x}</li>)}</ul></div>
@@ -556,7 +642,7 @@ function App(){
   <div className="phero band"><div className="wrap"><div className="kicker">Security and accountability</div><h1>Patient data protected. Every hour accounted for.</h1><p className="lead">Peace of mind comes standard. These safeguards are included with every ClinicAlly placement.</p></div></div>
   <div className="band"><div className="wrap"><div className="grid" id="sec">{sec.map((d,i)=><Card key={i} i={i} d={d}/>)}</div></div></div>
   <div className="band alt"><div className="wrap split">
-    <div><h2>Your compliance checklist, already handled</h2><p className="lead">Need documentation for your compliance officer? Ask us for a copy of the signed BAA, training records and our security overview during onboarding.</p><a className="btn red" href="#contact">Book a consultation</a></div>
+    <div><h2>Your compliance checklist, already handled</h2><p className="lead">Need documentation for your compliance officer? Ask us for a copy of the signed BAA, training records and our security overview during onboarding.</p><a className="btn red" href="#contact">Book a consultation <span className="arr" aria-hidden="true">&rarr;</span></a></div>
     <div className="panel"><ul className="list"><li>Signed Business Associate Agreement before work begins</li><li>HIPAA training completed by every virtual assistant</li><li>Enterprise endpoint protection on devices that touch patient data</li><li>Privacy-safe activity monitoring and full hour logs</li><li>Dedicated cybersecurity insurance coverage</li></ul></div>
   </div></div>
 </section>
@@ -565,13 +651,14 @@ function App(){
 <section data-page="pricing" className={page==="pricing"?"on":""}>
   <div className="phero band"><div className="wrap"><div className="kicker">Pricing</div><h1>Simple hourly pricing. Clear and predictable.</h1><p className="lead">Transparent, hourly pricing for full-time, dedicated support, billed only for the hours your virtual assistant works.</p></div></div>
   <div className="band"><div className="wrap price">
-    <div className="panel">
-      <div style={{fontWeight:'600',color:'#ffd27a'}}>Dedicated full-time virtual assistant</div>
+    <div className="panel pcard">
+      <div className="pc-label">Flat hourly rate</div>
       <div className="rate">$9.50<small>/hr</small></div>
-      <div style={{color:'#f2cf7e',fontWeight:'600',fontSize:'18px',marginTop:'6px'}}>then $10/hr after the first 90 days</div>
-      <p style={{marginTop:'12px'}}>The same rate for every role and every specialty.</p>
-      <ul className="list"><li>Full-time dedicated virtual assistant</li><li>Bi-weekly billing on logged hours</li><li>ACH or credit card accepted</li></ul>
-      <a className="btn red" href="#contact" style={{marginTop:'20px'}}>Get a staffing plan</a>
+      <div className="pc-intro">Special introductory rate for your first 90 days, then $10/hour thereafter</div>
+      <p className="pc-note">The same rate for every role and every specialty.</p>
+      <hr className="pc-div"/>
+      <ul className="list pc-list"><li>Dedicated virtual assistant</li><li>Bi-weekly billing on logged hours</li><li>ACH or credit card accepted</li></ul>
+      <a className="btn red pc-btn" href="#contact">Get a staffing plan <span className="arr" aria-hidden="true">&rarr;</span></a>
     </div>
     <div>
       <h2>What every client receives</h2>
@@ -582,7 +669,7 @@ function App(){
   <div className="band alt"><div className="wrap">
     <h2>See the value for your practice</h2>
     <p className="lead">Every practice is unique, so the best way to see your savings is to try it yourself. Our return calculator shows how reclaimed physician time can translate into more visits and revenue for your practice.</p>
-    <a className="btn ghost" href="#home" data-to="roi">Try the return calculator</a>
+    <a className="btn ghost" href="#home" onClick={toRoi}>Try the return calculator</a>
   </div></div>
 </section>
 
@@ -612,7 +699,7 @@ function App(){
     <div className="grid g3" id="impact">{impact.map((d,i)=><Card key={i} i={i} d={d}/>)}</div>
   </div></div>
   <div className="band alt"><div className="wrap split">
-    <div><div className="kicker">Our promise</div><h2>A partnership built on care, trust and results</h2><p className="lead">We measure our success by yours. Every placement comes with our commitment to show up for your practice, your patients and your team, every day.</p><a className="btn red" href="#contact">Start the conversation</a></div>
+    <div><div className="kicker">Our promise</div><h2>A partnership built on care, trust and results</h2><p className="lead">We measure our success by yours. Every placement comes with our commitment to show up for your practice, your patients and your team, every day.</p><a className="btn red" href="#contact">Start the conversation <span className="arr" aria-hidden="true">&rarr;</span></a></div>
     <div className="panel"><ul className="list"><li>We listen first and recommend support that truly fits your practice</li><li>We match you with dedicated virtual assistants who share your standards</li><li>We protect your patients' privacy with HIPAA safeguards and a signed BAA</li><li>We keep everything transparent, with every hour logged</li><li>We stay close, with a responsive team ready to help as you grow</li><li>We give back, so your partnership helps uplift lives and communities</li></ul></div>
   </div></div>
 </section>
@@ -640,7 +727,7 @@ function App(){
       <label>EMR/EHR system<input id="f-x" name="EMR/EHR system" placeholder="e.g. Epic, athenahealth, eClinicalWorks"/></label>
       <label>Area of need<select id="f-a" name="Area of need"><option>Phones and scheduling</option><option>Prior authorizations</option><option>Referrals and intake</option><option>Several areas</option><option>Not sure yet</option></select></label>
       <label className="full">What would help most?<textarea id="f-m" name="What would help most"></textarea></label>
-      <div className="full"><button className="btn red" type="submit">Request my consultation</button></div>
+      <div className="full"><button className="btn red" type="submit">Request my consultation <span className="arr" aria-hidden="true">&rarr;</span></button></div>
       <p className="full" id="sent" style={{display:sent?"block":"none"}}>This is the preview, so nothing was sent. On the live website, your details go to info@clinic-ally.com and you are taken straight to our booking page. <a href="https://calendar.app.google/nMtS4yVtB1U9iMwy8" target="_blank" rel="noopener">Schedule Here</a></p>
     </form>
     <div className="panel">
@@ -654,8 +741,8 @@ function App(){
 </section>
 
 <div className="band" id="cta-band" style={{display:page==="contact"?"none":undefined}}><div className="wrap"><div className="cta">
-  <div><h2 style={{marginBottom:'8px'}}>Ready to give your team more time?</h2><p style={{fontWeight:'600',color:'#fff',marginBottom:'6px'}}>ClinicAlly: Your VA Partner Behind Better Care.</p><p>Book a consultation and get a staffing plan built around your practice.</p><div className="reach"><a href="tel:+12819011647"><i><svg width="16" height="16"><use href="#i-phone"/></svg></i>(281) 901-1647</a><a href="mailto:info@clinic-ally.com"><i><svg width="16" height="16"><use href="#i-mail"/></svg></i>info@clinic-ally.com</a></div></div>
-  <a className="btn" href="#contact">Book a consultation</a>
+  <div><h2 style={{marginBottom:'8px'}}>Ready to give your team more time?</h2><p>Book a consultation and get a staffing plan built around your practice.</p><div className="reach"><a href="tel:+12819011647"><i><svg width="16" height="16"><use href="#i-phone"/></svg></i>(281) 901-1647</a><a href="mailto:info@clinic-ally.com"><i><svg width="16" height="16"><use href="#i-mail"/></svg></i>info@clinic-ally.com</a></div></div>
+  <a className="btn" href="#contact">Book a consultation <span className="arr" aria-hidden="true">&rarr;</span></a>
   <svg className="ecg" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#fff" strokeWidth="3" d="M0 50 H200 l10 12 14-50 14 60 10-22 H420 l10 12 14-50 14 60 10-22 H800"/></svg>
 </div></div></div>
 </main>
